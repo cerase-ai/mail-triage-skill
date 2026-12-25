@@ -32,7 +32,7 @@ A move ordered by a rule is requested in one call per destination, so the person
 
 ## The other calls
 
-Each of these asks approval except the last two.
+Of these, only creating a label asks approval.
 
 - A reply kept as a Gmail draft, when the person asks for a draft instead of a send: `call_recipe("gmail.draft_email", {"to": ["<each address read_email shows under Reply-all To>"], "cc": ["<each address under Reply-all Cc>"], "subject": "Re: <the mail's subject>", "body": "<the draft as the person settled it>", "threadId": "<the Thread ID read_email shows>", "inReplyTo": "<the Message-ID read_email shows>"})`.
 - A label a rule names that `gmail.list_email_labels` does not show: `call_recipe("gmail.get_or_create_label", {"name": "<the label as the rule names it>"})`. The move into it is requested once the outcome says the label exists, with the id that outcome gives, and like any move a rule orders it never carries a person's message or invitation.
